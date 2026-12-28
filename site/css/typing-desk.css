@@ -1,0 +1,40 @@
+/* Typing on a computer: the letters at the cursor and the candidate window of the input method.
+   macOS and Windows windows are ours, drawn as each system draws its own. On Linux IBus (GNOME) or Fcitx5 (Hyprland)
+   draw it in the user's theme: we only hand them the letters and the candidates, so its highlight is theirs. */
+.mk { position: relative; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.mk .caret { margin-inline-start: 2px; }
+.composer:has(.mk) { position: relative; } .mk.far { position: static; } .mk.far .cw { inset-inline-start: 6px; bottom: calc(100% + 6px); }
+
+.cw { position: absolute; inset-inline-start: -8px; bottom: calc(100% + 18px); z-index: 5; display: block; color: var(--fg); font-size: 15px; line-height: 1; text-decoration: none; white-space: nowrap; }
+.cw-row { display: flex; align-items: center; gap: 2px; }
+.cw-c { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 6px; color: inherit; font: inherit; }
+.cw-c i { color: var(--mut); font-size: 11px; font-style: normal; font-variant-numeric: tabular-nums; }
+.cw-c:hover { background: var(--fill); }
+.cw-own { display: inline-flex; } .cw-own .i { width: 12px; height: 12px; color: var(--brand); }
+.cw-pg { display: inline-flex; margin-inline-start: 4px; padding-inline-start: 4px; border-inline-start: 1px solid var(--line); }
+.cw-turn { display: grid; place-items: center; width: 22px; height: 26px; border-radius: 5px; color: var(--mut); }
+.cw-turn .i { width: 12px; height: 12px; } .cw-turn:disabled { opacity: .3; } .cw-turn:not(:disabled):hover { background: var(--fill); color: var(--fg); }
+.cw-pre { display: block; margin: 0 0 4px; padding: 3px 9px 2px; color: var(--mut); font-size: 13px; }
+
+/* Where one is: the candidate Space takes. Ours in the brand color, as everything that marks the current place. */
+.cw-c.on { background: var(--brand-fill); color: #fff; }
+.cw-c.on i { color: rgb(255 255 255 / .72); } .cw-c.on .cw-own .i { color: #fff; }
+
+/* macOS: a rounded panel of the menu material. */
+.cw.macos { padding: 4px; border-radius: 10px; background: color-mix(in srgb, var(--card) 80%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 .5px rgb(0 0 0 / .2), 0 10px 32px rgb(0 0 0 / .18); }
+#dev[data-theme="dark"] .cw.macos { box-shadow: 0 0 0 .5px rgb(255 255 255 / .16), 0 10px 32px rgb(0 0 0 / .5); }
+
+/* Windows 11: the flyout surface; the current one is a tint with an accent bar, as in its lists. */
+.cw.windows { padding: 4px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / .14); }
+.cw.windows .cw-c { border-radius: 4px; }
+.cw.windows .cw-c.on { background: var(--fill); color: var(--fg); }
+.cw.windows .cw-c.on::before { content: ""; position: absolute; inset-inline-start: 0; top: 28%; bottom: 28%; width: 3px; border-radius: 2px; background: var(--brand-fill); }
+.cw.windows .cw-c.on i { color: var(--mut); } .cw.windows .cw-c.on .cw-own .i { color: var(--brand); }
+
+/* Linux: the framework's own window. GNOME Shell's popup for IBus; the default theme of Fcitx5 elsewhere. */
+.cw.linux { padding: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgb(0 0 0 / .16); }
+.cw.linux.gnome { border-radius: 12px; --os-hl: #3584e4; }
+.cw.linux.hypr { border-radius: 4px; --os-hl: #3daee9; }
+.cw.linux .cw-c.on { background: var(--os-hl); }
+.cw.linux.hypr .cw-c.on { color: #10202a; } .cw.linux.hypr .cw-c.on i, .cw.linux.hypr .cw-c.on .cw-note { color: rgb(16 32 42 / .75); }
+.cw-note { color: var(--mut); font-size: 11px; }

@@ -1,0 +1,175 @@
+export default {
+  // studio
+  "st.title": "Voiceness マルチプラットフォーム試作", "st.journeys": "使い方の流れ", "st.screens": "画面", "st.notes": "設計の根拠",
+  "st.web": "ウェブサイト", "st.webD": "nowa.im/voiceness のプロトタイプ。site/ にある公開用のページそのもので、ここでアプリを描くのと同じコードで描いています。", "st.webNow": "本物のページです。クリックも入力もできます。場面は自動で再生し、見えなくなると止まります。", "st.wide": "コンピュータ", "st.phone": "スマートフォン", "st.width": "幅", "st.releases": "リリース", "st.relNone": "まだなし", "st.relSample": "サンプル", "st.open": "新しいタブで開く", "st.s.top": "冒頭とデモ", "st.s.record": "履歴", "st.s.typing": "キー入力", "st.s.privacy": "プライバシー", "st.s.download": "ダウンロード", "st.s.releases": "リリース履歴",
+  "st.fit": "全体表示", "st.real": "実寸", "st.light": "ライト", "st.dark": "ダーク", "st.play": "再生", "st.pause": "一時停止",
+  "st.prev": "前へ", "st.next": "次へ", "st.step": "{m} 中 {n}", "st.lang": "表示言語", "st.platform": "プラットフォーム", "st.theme": "外観",
+  "st.desktopEnv": "デスクトップ環境", "st.androidInput": "入力方法", "st.sample": "名前、メッセージ、数値はすべてサンプルです。",
+  "st.motion": "動き", "st.mNormal": "標準の動き", "st.mSlow": "ゆっくり動かす", "st.mReduced": "動きを減らす",
+  "st.zoom": "表示倍率", "st.accent": "アクセントカラー", "st.accentBrand": "Voiceness", "st.accentSystem": "システムに合わせる",
+
+  // journeys
+  "j.dictate": "音声入力：言い直しもそのまま", "j.translate": "中国語で話して英語で書く", "j.learn": "一度直せば覚える", "j.shield": "機密ウィンドウは端末内だけ",
+  "j.edit": "選択して、声で直す", "j.rescue": "オフラインでも消えない",
+  "s.setup": "初回設定", "s.home": "ホーム", "s.first": "初めて開いたとき", "s.history": "履歴", "s.dict": "辞書", "s.scenes": "シーン", "s.prefs": "設定", "s.menu": "メニューバーとトレイ", "s.kit": "アイコンとカプセル", "s.sys.ios": "ロック画面とコントロールセンター", "s.sys.android": "通知とクイック設定",
+
+  "c.dictate.idle": "カーソルは Slack の入力欄にあります。画面に Voiceness は何も出ていません。",
+  "c.dictate.rec": "{key} を一度押して話し始めます。画面下のカプセルに、入力先と認識方法が表示されます。",
+  "c.dictate.proc": "もう一度 {key} を押すと終了。カプセルがその場で進捗表示に変わります。",
+  "c.dictate.done": "口ぐせと言い直しは消え、最後の意図だけが残ります。カプセルはチェックマークになって入力欄に落ち、すぐに消えるので文字を隠しません。元の発言は履歴で見られます。",
+  "c.translate.idle": "このチャンネルは英語に固定済み。毎回選ぶ必要はありません。",
+  "c.translate.rec": "{tkey} で開始。カプセルの「English に翻訳」を押すと言語を変えられます。",
+  "c.translate.proc": "言い間違いを直してから、チャットの口調で翻訳します。",
+  "c.translate.done": "英語がそのまま入力されます。元の発言も残るので、数字や名前を確認できます。",
+  "c.learn.idle": "「星穹」が誤って認識されました。入力欄でそのまま直します。",
+  "c.learn.edit": "作業を続けるだけ。Voiceness を開く必要はありません。",
+  "c.learn.done": "何を覚えたかをカプセルが知らせ、数秒で消えます。辞書を開けば確認でき、取り消しもできます。",
+  "c.learn.again": "次からは一度で正しく書けます。",
+  "c.shield.idle": "パスワード管理アプリに切り替えると、{tray}が盾に変わり、話す前に通信しないとわかります。",
+  "c.shield.rec": "赤い点の代わりに盾と「端末内だけで認識」を表示。色だけに頼りません。",
+  "c.shield.proc": "端末内のモデルが整えます。通信は一切ありません。",
+  "c.shield.done": "文字は入力され、履歴には残りません。",
+  "c.edit.idle": "直したい文を選択します。",
+  "c.edit.rec": "{ekey} を押して、直し方を話します。選択中の文字数が表示されます。",
+  "c.edit.proc": "選択した部分だけを書き換えます。",
+  "c.edit.done": "その場で置き換わり、選択されたままなので見比べられます。気に入らなければ取り消せます。",
+  "c.rescue.rec": "話の途中で通信が切れました。録音はまず端末に保存されています。",
+  "c.rescue.switch": "カプセルが状況を伝え、端末内のモデルに切り替えます。言い直しは不要です。",
+  "c.rescue.done": "いつも通り入力されます。端末内で認識したことは履歴に残ります。",
+  "c.rescue.clip": "入力欄がない場合も結果は消えません。コピーされ、履歴にも残ります。",
+  "c.ios.start": "キーボードのマイクをタップするだけで話せます。アプリを離れません。ほかのキーボードを使っているときは、アクションボタンかコントロールセンターで始めます。", "c.ios.opening": "マイクが開くまで 1 秒もかかりませんが、その間の声は聞こえません。準備中と表示し、声の波形が出てから話します。",
+  "c.ios.island": "アプリが録音しているときは Dynamic Island に表示されます。キーボードには「端末内だけで認識」と出ます。話し終えたら「完了」を押します。",
+  "c.android.idle": "今のキーボードを使い続けたいときはバブルをオンにします。入力欄の横にあり、タップで話せます。",
+  "c.android.kbd": "Voiceness キーボードに切り替え、マイクをタップか長押しして話します。ユーザー補助の権限は不要です。",
+  "c.m.rec": "話している間の操作は「完了」だけ。入力先と認識方法は常に上に出ています。",
+  "c.android.done": "バブルはチェックに変わり、1 秒後にはまた話せます。元の発言は履歴にあります。聞き取りに自信のない語があるときだけ確認します。",
+  "c.ios.waiting": "Voiceness キーボードを開いていなくても話せます。Dynamic Island に「テキストができました」と出たら、キーボードに切り替えて 1 回押すだけです。", "kb.write": "ここに入力", "kb.textReady": "テキストができました",
+  "c.m.done": "入力後は、キーボードに取り消しと元の発言が表示されます。",
+
+  // modes, routes
+  "mode.dictate": "音声入力", "mode.translate": "翻訳", "mode.edit": "編集", "route.local": "端末内", "route.cloud": "クラウド",
+
+  // capsule
+  "cap.to": "{app} に入力", "cap.translate": "{lang} に翻訳", "cap.edit": "{n} 文字を編集", "cap.local": "端末内だけで認識", "cap.proc": "整えています",
+  "cap.undo": "取り消す", "cap.dict": "辞書を開く", "cap.raw": "元の発言", "cap.learn": "「{term}」を覚えました", "cap.offline": "オフライン：端末内に切替", "cap.clip": "入力欄がないためコピー",
+  "cap.openHistory": "履歴を開く", "cap.finish": "完了", "cap.cancel": "キャンセル", "cap.needKey": "クラウドの API キーが未設定", "cap.goSet": "設定する", "cap.update": "バージョン {v} を利用できます", "cap.restart": "再起動", "cap.quiet": "声が小さすぎます", "cap.whisper": "小声を増幅",
+
+  // navigation
+  "nav.home": "ホーム", "nav.records": "履歴", "nav.history": "履歴", "nav.dict": "辞書", "nav.scenes": "シーン", "nav.prefs": "設定",
+
+  // home
+  "home.hero": "話すだけで、文章に。", "home.how": "{key} で開始、もう一度押して終了。文字はカーソルの位置に入ります。", "home.mDictate": "音声入力", "home.mDictateD": "口ぐせを除き、言い直しは最後だけ残す",
+  "home.mTranslate": "English に翻訳", "home.mTranslateD": "母語で話して外国語で書く", "home.mEdit": "選択した文を編集", "home.mEditD": "選択して、直し方を話す", "home.recent": "最近",
+  "home.try": "試す", "home.ready": "使えます", "home.readyD": "マイク、入力の許可、認識エンジンはすべて正常です", "home.session": "音声セッション", "home.sessionD": "どのアプリでもキーボードから話せます。10 分使わないとマイクは自動で切れます。", "home.sessionStart": "セッションを開始", "home.actionBtn": "アクションボタンに設定", "home.actionBtnD": "サイドのボタンを押すだけ。アプリを開きません", "home.bubble": "フローティングバブル", "home.bubbleD": "入力欄の横に表示。いつものキーボードのまま使えます",
+
+  // history
+  "hist.filter": "絞り込み", "hist.only": "{mode}のみ", "hist.failKept": "認識が未完了、録音はあります", "hist.into": "{lang} に翻訳", "hist.sec": "{sec} 秒", "hist.byCloud": "クラウドで認識", "hist.byDevice": "端末内で認識", "hist.unfold": "話した言葉を見る", "hist.fold": "話した言葉を隠す", "hist.sentRec": "録音", "hist.sentWhere": "アプリ名とウィンドウ名", "hist.comma": "、", "hist.sentChars": "カーソル前の {n} 文字", "hist.sentTerms": "辞書 {n} 語", "hist.sentThings": "送信した内容：{things}", "hist.gone": "削除しました",
+  "hist.searchText": "内容を検索", "hist.search": "内容やアプリを検索", "hist.all": "すべて", "hist.today": "今日", "hist.yesterday": "昨日", "hist.final": "仕上がり", "hist.raw": "元の発言", "hist.copy": "コピー", "hist.retry": "録音からやり直す", "hist.delete": "削除",
+  "hist.sentApp": "アプリ名", "hist.sentNone": "何も送信していません。認識も整形も端末内で行いました。",
+  "hist.check": "確認をおすすめ", "hist.fail": "認識が完了していません", "hist.failD": "通信が切れました。録音は端末に残っています", "hist.retryNow": "やり直す", "hist.empty": "該当する記録がありません", "hist.emptyD": "別の言葉で探すか、絞り込みを解除してください。", "hist.keep": "履歴はこの端末にだけ 30 日間残ります", "hist.learn": "直して覚える",
+
+  // dictionary
+  "dict.search": "用語を検索", "dict.add": "用語を追加", "dict.auto": "自動で記憶", "dict.manual": "手動で追加", "dict.recent": "最近覚えた言葉", "dict.recentD": "取り消した言葉は、自動では覚えません。", "dict.was": "「{heard}」から修正", "dict.now": "たった今", "dict.change": "編集", "dict.edit": "用語を編集", "dict.inbox": "この書き方を覚えますか", "dict.inboxD": "入力欄で直した言葉ですが、固定の書き方か確認が必要です", "dict.keep": "覚える", "dict.skip": "不要", "dict.from": "「{alias}」と聞こえやすい", "dict.trans": "翻訳では {v}", "dict.count": "回数", "dict.uses": "{n} 回使用", "dict.term": "正しい書き方", "dict.alias": "聞き間違えやすい形", "dict.fixed": "翻訳での書き方", "dict.save": "保存", "dict.cancel": "キャンセル", "dict.empty": "該当する用語がありません", "dict.emptyD": "固有名詞、人名、専門用語を追加できます。", "dict.new": "新しい用語",
+
+  // scenes
+  "sc.tone": "アプリごとの口調", "sc.toneD": "使用中のアプリから自動で選びます。個別に変更できます。", "sc.chat": "仕事のチャット", "sc.mail": "メール", "sc.code": "コードとターミナル", "sc.docs": "文書", "sc.social": "個人のチャット",
+  "sc.tBrief": "簡潔", "sc.tFormal": "丁寧", "sc.tCode": "コードを保持", "sc.tStruct": "段落と箇条書き", "sc.tCasual": "話し言葉", "sc.tVerbatim": "一字一句そのまま",
+  "sc.local": "端末内だけで処理", "sc.localD": "当てはまる場合は通信せず、履歴にも残しません。", "sc.rVault": "パスワード管理", "sc.rVaultD": "1Password、Bitwarden、KeePassXC", "sc.rSsh": "リモート端末", "sc.rSshD": "タイトルに ssh または prod を含む", "sc.rConfD": "タイトルに「機密」または「NDA」を含む", "sc.cApp": "アプリ名とウィンドウ名", "sc.rConf": "機密文書", "sc.addRule": "条件を追加", "sc.ctx": "参考にしてよい内容", "sc.ctxD": "名前や用語をそろえるため。オフでも音声入力は使えます。", "sc.cText": "カーソル前の 400 文字", "sc.cRecent": "同じウィンドウの直近 5 回",
+
+  // settings
+  "set.general": "一般", "set.keys": "ショートカット", "set.models": "モデル", "set.dictation": "音声入力", "set.privacy": "プライバシー", "set.about": "情報", "set.lang": "表示言語", "set.look": "外観", "set.pictures": "表示スタイル", "set.picturesD": "声、日付、統計の見た目", "set.lines": "ライン", "set.pixels": "ピクセル", "set.login": "ログイン時に開く", "set.menubar": "メニューバーに表示", "set.tray": "通知領域に表示", "set.capsulePos": "カプセルの位置", "set.posBottom": "画面の下", "set.posCursor": "カーソルの近く",
+  "set.mic": "マイク", "set.micAuto": "自動", "set.level": "入力レベル", "set.trigger": "開始方法", "set.tap": "一度押す", "set.hold": "押している間", "set.whisper": "小声を増幅", "set.whisperD": "小さな声でも聞き取ります", "set.sound": "効果音", "set.soundD": "開始、終了、失敗のときに鳴ります。クリックで試聴",
+  "set.atCursor": "カーソル位置に直接入力", "set.atCursorD": "クリップボードを使いません。Voiceness は入力ソースとして動き、普段の入力方法はそのままです", "set.showWords": "話しながら表示", "set.showWordsD": "この Mac が聞き取った言葉をカーソル位置に表示し、書き終わると整えた文章に置き換えます",
+  "set.sounds": "効果音を選ぶ", "set.sounds.matching": "スタイル連動", "set.sounds.valley": "こだま", "set.sounds.arcade": "アーケード", "set.sounds.orbit": "軌道", "set.sounds.droplet": "しずく",
+  "set.duck": "話す間はほかの音を下げる", "set.target": "既定の翻訳先", "set.clean": "整え方", "set.cleanLight": "口ぐせだけ除く", "set.cleanFull": "文章に整える",
+  "set.kDictate": "音声入力", "set.kTranslate": "翻訳", "set.kEdit": "選択した文を編集", "set.kCancel": "キャンセル", "set.record": "変更", "set.conflict": "既定値はシステムのショートカットと重なりません",
+  "set.engine": "普段の認識", "set.engineCloud": "クラウド", "set.engineCloudD": "Doubao 音声認識 2.0（自分の API キー）", "set.engineLocal": "端末内", "set.engineLocalD": "SenseVoice-Small。中国語・英語・日本語・広東語、通信なし", "set.installed": "インストール済み", "set.keyOk": "設定済み", "set.fallback": "オフライン時は端末内を使う", "set.polish": "文章の整形", "set.test": "接続を確認", "set.manageKeys": "API キーを管理…",
+  "ph.title": "スマートフォンで使う", "ph.auto": "iPhone が API キーを自動で見つける", "ph.autoD": "iCloud キーチェーンを使います。読めるのは自分の端末だけです。", "ph.scan": "スマートフォンで読み取る", "ph.scanD": "iPhone と Android に対応。ネットワークは使いません。", "ph.show": "コードを表示", "ph.how": "スマートフォンで Voiceness を開き、「設定 → API キー」で「パソコンのコードを読み取る」を選びます。", "ph.code": "API キーの入ったコード", "ph.secret": "コードにはキーが入っています。ほかの人に撮られないようにしてください。1 分後に消えます。", "ph.done": "完了", "ph.found": "「書斎の Mac」に API キーがあります", "ph.take": "このキーを使う", "ph.refuse": "今はしない", "ph.read": "パソコンのコードを読み取る", "ph.where": "パソコンの Voiceness：設定 → モデル → コードを表示",
+  "set.keepHist": "履歴の保存", "set.keep0": "保存しない", "set.keep7": "7 日間", "set.keep30": "30 日間", "set.keepAll": "ずっと保存", "set.localAll": "常に端末内だけ", "set.localAllD": "すべてのアプリで通信しません", "set.clear": "履歴を消去…", "set.appLang": "言語", "set.haptic": "触覚フィードバック", "set.hapticD": "開始、終了、入力、失敗で違う触感", "set.feel": "触覚と効果音", "set.soundPhoneD": "最初はオフ。消音中は鳴りません",
+  "feel.touch": "触覚", "feel.sound": "効果音", "feel.none": "なし", "feel.off": "オフ", "feel.silent": "なし", "feel.firm": "しっかり一回", "feel.light": "軽く一回", "feel.on": "オン", "feel.offT": "オフにする", "feel.warn": "警告", "feel.done": "成功", "feel.start": "開始", "feel.end": "終了",
+  "set.version": "バージョン 0.7.1", "set.check": "アップデートを確認",
+
+  // setup
+  "su.next": "続ける", "su.back": "戻る", "su.later": "あとで", "su.done": "使い始める", "su.w": "話すだけで、文章に。", "su.wD": "どの入力欄でも、話せば整った文章がカーソルの位置に入ります。", "su.w1": "言い間違いを自動で修正", "su.w2": "中国語で話して英語で書く", "su.w3": "機密ウィンドウは通信なし",
+  "su.mic": "まず、声の確認", "su.micD": "何か話すとレベルが動きます。録音するのは音声入力中だけです。", "su.micOk": "はっきり聞こえます", "su.ax": "カーソルの位置に入力するために", "su.axD": "macOS ではこの許可を「アクセシビリティ」と呼びます。文字の入力と、カーソル前の内容の読み取りにだけ使います。", "su.axOpen": "システム設定を開く…", "su.axWait": "スイッチをオンにすると自動で次へ進みます", "su.axGranted": "許可済み",
+  "su.eng": "声を認識する方法", "su.engD": "設定でいつでも変更できます。", "su.engLocalD": "通信もアカウントも不要。163 MB をダウンロード。", "su.engCloudD": "より多くの言語に対応。自分の API キーが必要です。", "su.try": "この文を話してみましょう", "su.tryD": "{key} で開始、もう一度押して終了。", "su.tryLine": "会議は水曜、いや、木曜の午後三時で", "su.tryOut": "会議は木曜の午後 3 時です。", "su.keys": "使いやすいショートカットを選ぶ", "su.keysD": "システムが一度だけ確認します。その後はどのアプリでも使えます。",
+  "su.ik": "Voiceness キーボードを追加", "su.ikD": "設定で 2 つのスイッチをオンにします。フルアクセスは、セッションの文字をキーボードに渡すためだけに使います。", "su.ik2": "フルアクセスを許可", "su.ia": "押すだけで話せる", "su.iaD": "アクションボタンを「音声入力を開始」に設定します。使用中のアプリを離れません。", "su.am": "話し方を選ぶ", "su.amD": "どちらも使えます。あとで変更できます。", "su.amBubble": "フローティングバブル", "su.amBubbleD": "今のキーボードのまま。入力欄を見つけて文字を入れるため、ユーザー補助の許可が必要です。", "su.amKbd": "Voiceness キーボード", "su.amKbdD": "ユーザー補助の許可は不要。話すときに切り替えます。",
+
+  // menu
+  "mn.ready": "クラウド認識を利用できます", "mn.shield": "このウィンドウは端末内だけ", "mn.start": "音声入力を開始", "mn.translate": "翻訳先", "mn.localAll": "常に端末内だけ", "mn.mic": "マイク", "mn.last": "直前の内容をコピー", "mn.open": "Voiceness を開く", "mn.prefs": "設定…", "mn.update": "アップデートを確認…", "mn.quit": "Voiceness を終了",
+
+  // kit
+  "kit.icon": "アプリアイコン", "kit.iconD": "3 本の声の波が、最後に文字カーソルになります。", "kit.glyph": "メニューバーのアイコン", "kit.gIdle": "待機中", "kit.gRec": "録音中", "kit.gLocal": "端末内", "kit.gWarn": "要対応", "kit.capsule": "カプセルの状態", "kit.icons": "画面のアイコン", "kit.colors": "どの場面でどの色を使うか", "kit.cBrand": "操作できるもの、現在地、機能、声", "kit.cGood": "準備完了、完了、端末内だけ", "kit.cWarn": "要対応、確認をおすすめ", "kit.cDanger": "録音中、元に戻せない", "kit.type": "文字サイズ",
+
+  // mobile keyboard and system
+  "kb.tap": "タップして話す", "kb.hold": "タップか長押しで話す", "kb.listening": "聞いています", "kb.finish": "完了", "kb.space": "空白", "kb.send": "送信", "kb.off": "デバイス上での認識は、キーボードの外から開始します", "kb.opening": "マイクを準備しています", "kb.offD": "アクションボタンで開始", "kb.act.start": "音声入力を開始", "kb.act.stop": "音声入力を終了", "kb.notif": "録音中", "kb.notifD": "{app} に入力 · タップで終了", "kb.msg": "メッセージ", "kb.selected": "{n} 文字を選択中",
+
+  "app.chat": "Slack", "app.mail": "メール", "app.vault": "1Password", "app.code": "VS Code",
+  "j.tone": "同じ言葉、アプリごとの口調",
+  "c.tone.chat": "Slack では口ぐせだけを除き、話した口調を残します。",
+  "c.tone.mail": "メールで同じことを言うと、丁寧な文になります。変えるのは口調だけで、内容は足しません。",
+  "c.tone.code": "VS Code では一行のコメントになります。文脈はウィンドウごとに分けて覚えます。",
+  // platform differences
+  "cap.doneHere": "入力しました", "cap.toHere": "この入力欄に入力",
+  "w.tray.macos": "メニューバーのアイコン",
+  "w.tray.windows": "通知領域のアイコン",
+  "w.tray.hypr": "ステータスバーのアイコン",
+  "c.gnome.rec": "{key} を押して話します。GNOME ではアプリを最前面に浮かべられないため、システム通知で状態を示します。",
+  "c.gnome.done": "入力が終わると通知は自動で消えます。元の発言は履歴で見られます。",
+  "c.hypr.rec": "{key} を押して話します。カプセルは上部中央に出て、タイル表示の下端にある入力欄を隠しません。",
+  "c.gnome.shield": "パスワード管理に切り替えます。GNOME にはトレイがないため、話し始めると通知に端末内のみと表示します。",
+  "c.m.shieldIos": "キーボードのメモリには認識モデルが入らないため、端末内だけのときはアプリが録音します。アクションボタンかコントロールセンターで始め、使用中のアプリは離れません。",
+  "c.m.shieldAnd": "パスワード管理に切り替えると、キーボードの右上が盾に変わります。話す前に通信しないとわかります。",
+  "c.m.shieldRec": "赤い点の代わりに盾を表示し、「端末内だけで認識」と書き添えます。",
+  "c.m.learn": "何を覚えたかをキーボードに表示し、数秒で元に戻ります。新しい言葉は辞書の一番上にあり、取り消せます。",
+  "c.m.switch": "キーボードに状況を表示し、端末内モデルに自動で切り替えます。言い直しは不要です。",
+  "sc.toneIos": "口調",
+  "sc.toneIosD": "iOS は使用中のアプリをキーボードに知らせないため、入力欄の種類で分け、ほかは既定の口調を使います。",
+  "sc.fDefault": "既定の口調",
+  "sc.fUrl": "メールアドレス・URL・検索",
+  "sc.rPay": "ログイン・確認コード・支払い",
+  "sc.rPayD": "入力欄の種類で判断",
+  "sc.rBank": "銀行と決済",
+  "sc.rBankD": "銀行・決済・証券のアプリ",
+  "sc.cRecentM": "直近 5 回の音声入力",
+  "kb.ring": "着信音",
+  "j.fix": "一語だけ直す：選ぶ、話す、打つ",
+  "c.fix.check": "自信のない語に点線が付きます。問題なければそのまま送信。直すときはキーボードか入力欄の語をタップします。",
+  "c.fix.pick": "同じ読みの候補がすぐ下に出ます。タップで置き換わり、個人辞書の語が先頭に並びます。",
+  "c.fix.latin": "英語の名称も発音で探します。大文字と小文字の違いも候補になります。",
+  "c.fix.say": "候補になければ、その語だけ言い直します。漢字の説明でも、つづりでも伝わります。ほかの文字は変わりません。",
+  "c.fix.type": "声を出せないときは打ちます。英語は同じキーで打てて、空白キーで先頭の候補を選びます。",
+  "c.fix.typeOwn": "入力は普段のキーボードに戻ります。語は選択済みなので、打てば置き換わります。地球儀キーで音声に戻ります。",
+  "c.fix.typeBub": "バブルでは普段のキーボードがそのまま使えます。語は選択済みなので、打てば置き換わります。",
+  "c.fix.done": "直した名前や用語は記憶され、次から正しく書けます。「記憶しない」を選んでも、直した文字はそのままです。",
+  "fix.open": "語を直す", "fix.left": "確認 {n} か所", "fix.saved": "修正済み、{n} 語を記憶", "fix.change": "「{w}」を変更", "fix.only": "「{w}」だけを置き換え", "fix.none": "近い語がありません。言い直すか入力してください", "fix.own": "辞書", "fix.say": "言い直す", "fix.type": "入力", "fix.typeOwn": "キーボード", "fix.cut": "削除", "fix.back": "戻る", "fix.all": "すべて取消", "fix.forget": "記憶しない", "fix.changed": "修正済み", "fix.del": "一文字削除", "fix.ok": "確定", "fix.toVoice": "音声キーボードに戻る", "fix.typeHint": "英語で入力", "fix.sayHint": "例：「{ex}」",
+  "su.fn": "fn で音声入力", "su.fnD": "一度押して開始、もう一度で終了。fn を押したまま ⇧ で翻訳します。", "su.fnSys": "🌐 キーを押して", "su.fnA": "入力ソースを変更", "su.fnB": "何もしない", "su.fnWait": "システム設定でこの項目を「何もしない」にすると、キーの取り合いがなくなります。入力ソースは ⌃ スペースで切り替えられます。", "su.fnOpen": "キーボード設定を開く…", "su.fnOk": "fn を使えます",
+  "set.conflictFn": "fn は 🌐 キーです。システムのキーボード設定で「何もしない」を選ばないと、入力ソースも切り替わります。外付けキーボードに fn がなければ右 ⌥ に変更できます。",
+  "s.stats": "統計", "hist.close": "閉じる", "stat.range": "期間", "stat.week": "7 日間", "stat.month": "30 日間", "stat.year": "12 か月", "stat.words": "文字", "stat.saved": "{spoken}話して、入力より {saved}短縮。",
+  "stat.favorite": "いちばんよく話すのは {time} ごろです。", "stat.lastDays": "この 7 日間で {spoken}", "stat.minutes": "{n} 分", "stat.hours": "{n} 時間", "stat.days.pixels.week": "この 7 日間、1 時間ごと", "stat.days.pixels.month": "この 30 日間、1 日ごと",
+  "stat.days.pixels.year": "この 1 年、1 か月ごと", "stat.how.pixels": "高いほど多く話した時間。最高：{when}、{words} 文字",
+  "stat.days.lines.week": "この 7 日間、1 日にひとつの山", "stat.days.lines.month": "この 30 日間、山また山", "stat.days.lines.year": "この 1 年、十二の山なみ",
+  "stat.how.lines.week": "高いほどたくさん話した日。水面の点は 1 件の文", "stat.how.lines.month": "山ひとつが 1 日。高いほどたくさん話した日で、今日がいちばん手前", "stat.how.lines.year": "山ひとつが 1 か月。毎日の同じ時刻を重ねています", "stat.summit": "{time}、{words} 文字",
+  "stat.texts": "件", "stat.pace": "文字／分", "stat.onDevice": "端末内で認識", "stat.dayTitle": "1 日のうち、いつ話すか", "stat.dayHow": "ひと回りが 24 時間、いちばん上が 0 時", "stat.mostOften": "いちばん多い", "stat.places": "よく話す場所", "stat.placesHow.lines": "1 本が全体の 1%", "stat.placesHow.pixels": "1 マスは全体の 1%",
+  "stat.wordCount": "{words} 文字", "pose.phone.ios": "iPhone", "pose.phone.android": "スマートフォン", "pose.device.ios": "iPhone Duo", "pose.device.android": "折りたたみ", "pose.closed": "閉じた状態", "pose.open": "横に開く", "pose.square": "正方形に開く",
+  "pose.tall": "縦に開く", "pose.book": "本のように半開き", "pose.table": "机に立てる", "pose.label": "端末と持ち方",
+  "c.duo.start": "キーボードのマイクをタップするだけで話せます。アプリを離れません。iPhone Duo にはアクションボタンがないので、ほかのキーボードを使っているときはコントロールセンターで始めます。", "home.control": "コントロールセンターに追加", "home.controlD": "そこでタップするだけ。アプリを開きません", "su.duo": "タップするだけで話せる", "su.duoD": "「音声入力を開始」をコントロールセンターに追加します。使用中のアプリを離れません。", "kb.offDuo": "コントロールセンターで開始",
+
+  // typing on the Voiceness keyboard
+  "j.type": "入力：英語は同じキーボードで",
+  "c.type.idle": "声を出せないときはキーで入力。話すのも打つのも同じキーボードなので、切り替えは不要です。スペースの左のマイクでいつでも話せます。",
+  "c.type.compose": "打ちかけの英単語を候補が補い、スペースで最初の候補を選びます。日本語の入力は、今はふだんのキーボードを使います。",
+  "c.type.mixed": "打ち間違いは打ちながら直り、打ったままの文字もワンタップで選べます。",
+  "c.type.own": "音声入力で覚えた名前や用語は、キー入力でもいちばん前に「辞書」付きで出ます。",
+  "c.type.next": "語を確定すると、前の文から次の語を予測します。打った語はこの端末の中だけに覚えます。",
+  "c.type.hold": "マイクを押したまま話し、離すと入力。上にスライドで取消。長く話すときはタップして音声キーボードへ。",
+  "kb.emoji": "絵文字", "kb.cursor": "カーソル移動", "kb.clip": "クリップボード", "kb.hide": "キーボードを閉じる", "kb.more": "候補をもっと見る", "kb.less": "候補を閉じる", "kb.clear": "やり直す",
+  "kb.talk": "話す：タップ、または押したまま話して離す", "kb.typeKey": "キー入力", "kb.shift": "シフト", "kb.del": "削除", "kb.ok": "確定", "kb.symbols": "数字と記号", "kb.back": "ABC",
+  "kb.held": "聞いています · 離すと入力", "kb.heldCancel": "上にスライドで取消",
+  "set.keyboard": "キーボード", "set.opens": "開いたとき", "set.opensLast": "前回のまま", "set.opensVoice": "音声", "set.opensType": "キー入力",
+  "set.fuzzy": "あいまいピンイン", "set.fuzzyOff": "オフ", "set.learnTyped": "よく打つ語を覚える", "set.learnTypedD": "よく打つ語が前に出ます。この端末の中だけに保存",
+  "set.fullAccess": "フルアクセス", "set.fullAccessD": "キー入力には不要です。話すときにマイクとネットワークを使うために必要です", "set.fullAccessOn": "オン",
+  "kit.keyboard": "キーの上の一行", "kit.keyboardD": "高さは変わりません。何も打っていないときは道具、入力中は読みと候補、確定のあとは次の語、マイクを押している間は声。",
+  "kit.kTools": "未入力", "kit.kCompose": "入力中", "kit.kNext": "次の語", "kit.kHeld": "マイクを押している",
+  "j.dtype": "入力：Voiceness を入力方式に", "c.dtype.idle": "入力メニューで Voiceness を選ぶと、入力と音声入力が一つの入力方式になります。今の入力方式のままでも、{key} で話せます。", "c.dtype.compose": "ピンインはカーソルの位置に、候補はその横の小さなウインドウに出ます。最初の候補は文全体で、スペースで確定します。数字キーでほかの候補を選ぶとその部分だけ確定し、残りは続けて選べます。- と = でページを送ります。", "c.dtype.mixed": "中国語と英語を切り替えずに混ぜて打てます。review はそのまま残ります。カーソルの前の文も候補選びに使い、リターンで文字をそのまま入力します。", "c.dtype.own": "音声入力で覚えた名前や用語は、入力でも先頭に出て、小さな本のしるしが付きます。", "c.dtype.voice": "話すときは {key} を押します。文字は同じカーソルに入り、そのまま入力を続けられます。", "dtype.ph": "ピンインを入力", "dtype.cands": "候補", "dtype.prev": "前のページ", "dtype.next": "次のページ", "set.typing": "入力", "set.tSource": "Voiceness 入力方式", "set.tSourceD.macos": "追加したら Control-スペースか 🌐 キーで切り替えます。「Voiceness ピンイン」はシステム設定の「キーボード › 入力ソース」にもあります。", "set.tSourceD.windows": "「設定 › 時刻と言語 › 言語と地域」の中国語のオプションで「Voiceness ピンイン」を追加し、Win+スペースで切り替えます。", "set.tSourceD.linux": "IBus か Fcitx5 の設定で「Voiceness ピンイン」を追加し、その切り替えキーで切り替えます。", "set.tSourceAdd": "追加", "set.tSourceOpen": "設定を開く", "set.tSwitch": "中国語と英語の切り替え", "set.tSwitchNone": "切り替えない", "set.tCands": "1 ページの候補数", "set.tPunct": "中国語の入力中は中国語の句読点", "set.fuzzyNasal": "前鼻音と後鼻音", "set.tContext": "カーソルの前の文を使う", "set.tContextD": "前の文に合わせて選びます。このコンピュータの中だけで読み、送りません", "set.tLearnD": "よく打つ語を先に出します。このコンピュータにだけ保存", "set.tOwn": "音声入力で覚えた名前や用語は、入力でも先頭に出ます。",
+};

@@ -1,0 +1,226 @@
+/* The website. Its colors, the capsule, the windows and the reading type are the app's own (device.css,
+   tones.css and the rest, loaded before this file): the page is the root of the same #dev the prototype
+   draws every platform in. What is here is only the page around them. */
+
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; text-align: inherit; }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+
+/* The app sets 13 px on #dev for its windows. The page reads at the reader's own size; the drawings keep theirs. */
+html#dev {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: ui-serif, "New York", Charter, "Iowan Old Style", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --wrap: 1180px; --gutter: clamp(20px, 5vw, 48px); --gap: clamp(88px, 12vw, 160px);
+  font: 100%/1.6 var(--sans); background: var(--bg); color: var(--fg);
+  scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: light; text-size-adjust: 100%;
+}
+html#dev[data-theme="dark"] { color-scheme: dark; }
+html#dev:lang(zh) { --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", ui-serif, serif; }
+html#dev:lang(ja) {
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", system-ui, sans-serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", ui-serif, serif;
+}
+html.calm { scroll-behavior: auto; }
+html.pending body { visibility: hidden; } /* a language other than the HTML's: shown once its words are in */
+body { min-height: 100vh; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--brand-tint); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+/* Anything drawn by the app's own code takes the app's measures. */
+.v-app { font: var(--fs)/1.5 var(--font); color: var(--fg); text-align: start; }
+
+.v-wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.v-narrow { max-width: 40em; }
+.v-small { color: var(--mut); font-size: .875rem; }
+.v-lead { color: var(--mut); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.65; max-width: 36em; text-wrap: pretty; }
+h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+/* Large Chinese and Japanese type sets its punctuation half wide, as print does: no hole after a comma. */
+:lang(zh) :is(h1, h2, h3), :lang(ja) :is(h1, h2, h3) { letter-spacing: .01em; font-feature-settings: "palt"; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.2; }
+#dev .v-say h3, #dev .v-card h3 { font-size: 1.125rem; font-weight: 600; }
+
+/* The bar along the top: translucent, as the app's own toolbars are. */
+.v-bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 1px 0 transparent; transition: box-shadow .2s; }
+.v-bar.v-scrolled { box-shadow: 0 1px 0 var(--line); }
+.v-bar-in { display: flex; align-items: center; gap: 24px; height: 60px; }
+.v-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1.0625rem; text-decoration: none; letter-spacing: -.01em; }
+.v-sections { display: flex; gap: 4px; margin-inline-start: auto; }
+.v-sections a { padding: 6px 12px; border-radius: 999px; color: var(--mut); font-size: .9375rem; text-decoration: none; transition: color .15s, background .15s; }
+.v-sections a:hover { color: var(--fg); background: var(--fill); }
+.v-sections a[aria-current] { color: var(--fg); }
+.v-controls { display: flex; gap: 4px; }
+.v-icon-button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--mut); transition: color .15s, background .15s; }
+.v-icon-button:hover, .v-icon-button[aria-expanded="true"] { color: var(--fg); background: var(--fill); }
+.v-icon-button .i { width: 18px; height: 18px; }
+.v-menu-wrap { position: relative; }
+.v-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 168px; padding: 6px; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px rgb(0 0 0 / .35); }
+.v-menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 9px; font-size: .9375rem; }
+.v-menu button:hover, .v-menu button:focus-visible { background: var(--fill); outline: none; }
+.v-menu button .i { width: 15px; height: 15px; color: var(--brand); }
+.v-menu button:not([aria-checked="true"]) .i { visibility: hidden; }
+
+/* The icon of the app, as the dock draws it. */
+.v-icon { display: inline-grid; }
+.v-icon .appicon { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 1px 2px rgb(0 0 0 / .18); }
+
+/* Hero: the welcome page of the app, larger. The voice of the sentence, then the sentence. */
+.v-hero { padding-top: clamp(56px, 9vw, 112px); }
+.v-hero-text { display: grid; justify-items: center; text-align: center; gap: 18px; }
+.v-ridge { width: min(380px, 78vw); height: auto; aspect-ratio: 300 / 76; margin-bottom: 6px; }
+.v-ridge .ridge { width: 100%; height: 100%; }
+html:not(.calm) .v-ridge .ridge { clip-path: inset(0 100% 0 0); animation: v-say 1.4s cubic-bezier(.3, .1, .3, 1) .15s forwards; }
+@keyframes v-say { to { clip-path: inset(0 0 0 0); } }
+.v-hero h1 { font-size: clamp(2.6rem, 7.4vw, 5.5rem); line-height: 1.08; }
+:lang(ja) .v-hero h1 { font-size: clamp(2.3rem, 6.4vw, 4.75rem); }
+.v-hero .v-lead { margin-inline: auto; }
+html:not(.calm) .v-hero-text > :not(.v-ridge) { animation: v-rise .7s cubic-bezier(.2, .9, .3, 1) both; }
+html:not(.calm) .v-hero-text > h1 { animation-delay: .35s; }
+html:not(.calm) .v-hero-text > .v-lead { animation-delay: .45s; }
+html:not(.calm) .v-hero-text > .v-actions { animation-delay: .55s; }
+html:not(.calm) .v-hero-text > .v-small { animation-delay: .6s; }
+@keyframes v-rise { from { opacity: 0; transform: translateY(10px); } }
+.v-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; margin-top: 10px; }
+
+/* The primary button of the app: ink, round ends. */
+.v-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 24px; background: var(--pri); color: var(--prifg); font-weight: 600; font-size: 1rem; text-decoration: none; transition: transform .15s var(--ease), opacity .15s; }
+.v-button:hover { opacity: .9; }
+.v-button:active { transform: scale(.98); }
+.v-button .i { width: 17px; height: 17px; stroke-width: 2; }
+.v-button.v-quiet { background: var(--fill); color: var(--fg); }
+.v-button[aria-disabled="true"] { background: var(--fill); color: var(--mut); pointer-events: none; }
+.v-link { display: inline-flex; align-items: center; gap: 4px; color: var(--fg); font-weight: 500; text-decoration: none; }
+.v-link::after { content: "→"; transition: transform .15s var(--ease); }
+.v-link:hover::after { transform: translateX(3px); }
+
+/* The stage: the app at work on a Mac. Drawn at its own size and scaled to the page. */
+.v-show { margin-top: clamp(56px, 8vw, 96px); }
+.v-stage { position: relative; aspect-ratio: var(--view-w) / var(--view-h); border-radius: clamp(10px, 1.4vw, 18px); overflow: hidden; background: var(--w0); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 50px 90px -40px rgb(60 30 20 / .45); isolation: isolate; }
+[data-theme="dark"] .v-stage { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 50px 90px -40px rgb(0 0 0 / .8); }
+.v-fit { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.v-fit .desk { border-radius: 0; }
+.v-stage.v-near { aspect-ratio: auto; background: linear-gradient(170deg, var(--w0), var(--w1) 70%, var(--w2)); }
+.v-stage.v-near .v-fit { position: relative; width: auto !important; height: auto !important; transform: none !important; }
+.v-close { display: grid; gap: 12px; padding: 20px 16px 24px; }
+.v-close-app { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.v-close .composer { background: var(--card); }
+.v-close .draft { min-height: 4.8em; }
+.v-close .capzone.macos { position: relative; bottom: auto; min-height: 46px; margin-top: 16px; }
+.v-under { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 18px 24px; margin-top: 22px; }
+.v-scenes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 22px; background: var(--fill); justify-self: start; }
+.v-scenes button { flex: none; height: 36px; padding: 0 16px; border-radius: 18px; color: var(--mut); font-size: .9375rem; font-weight: 500; white-space: nowrap; transition: color .15s, background .2s, box-shadow .2s; }
+.v-scenes button:hover { color: var(--fg); }
+.v-scenes button[aria-selected="true"] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 .5px var(--line); }
+.v-play { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--fg); }
+.v-play:hover { background: var(--hover); }
+.v-play .i { width: 16px; height: 16px; }
+.v-told { grid-column: 1 / -1; display: grid; gap: 10px; min-height: 4.6em; }
+.v-caption { font-size: 1.0625rem; color: var(--fg); max-width: 40em; }
+.v-steps { display: flex; gap: 6px; }
+.v-steps button { position: relative; width: 36px; height: 16px; }
+.v-steps button::before, .v-steps button i { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 4px; border-radius: 2px; background: var(--line); }
+.v-steps button i { background: var(--fg); transform-origin: 0 0; transform: scaleX(0); }
+.v-steps button.v-past i { transform: none; }
+.v-steps button.v-now i { transform: none; }
+html:not(.calm) .v-steps.v-running button.v-now i { transform: scaleX(0); animation: v-fill var(--for) linear forwards; }
+.v-steps.v-held button.v-now i { animation-play-state: paused; }
+@keyframes v-fill { to { transform: none; } }
+
+/* Sections: words on one side, the app on the other, or the app below. */
+.v-block { padding-top: var(--gap); }
+.v-say { display: grid; gap: 16px; align-content: start; }
+.v-say .v-small { margin-top: 4px; }
+.v-head { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 56px); }
+.v-window { position: relative; aspect-ratio: var(--view-w) / var(--view-h); border-radius: clamp(10px, 1.4vw, 18px); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 40px 80px -40px rgb(60 30 20 / .4); }
+[data-theme="dark"] .v-window { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 40px 80px -40px rgb(0 0 0 / .8); }
+/* On a phone the window would be too small to read: the record alone, as the app shows it on a phone. */
+.v-paper { display: none; padding: 20px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.v-paper article { padding: 0; }
+.v-picks { display: none; }
+
+/* Typing: the text field of a chat at its own size, the candidate window over the letters. */
+.v-typing { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.v-typew { border-radius: 18px; padding: 36px 22px 22px; background: var(--side); box-shadow: inset 0 0 0 1px var(--line); }
+.v-typew .composer { cursor: text; }
+.v-typew .composer:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.v-typew .msgs { padding-bottom: 18px; }
+.v-typew .draft { min-height: 1.7em; }
+.v-type-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--mut); font-size: .875rem; }
+.v-type-foot button { flex: none; color: var(--fg); font-weight: 500; white-space: nowrap; }
+.v-type-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Privacy: the two capsules, side by side. */
+.v-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 5vw, 56px); }
+.v-card { display: grid; gap: 10px; align-content: start; padding: 0 0 28px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.v-card > :not(.v-sky) { padding-inline: 28px; }
+.v-card p { color: var(--mut); }
+.v-sky { display: grid; place-items: center; height: 168px; margin-bottom: 14px; background: linear-gradient(170deg, var(--w0), var(--w1)); }
+.v-sky.v-green { background: linear-gradient(170deg, var(--w0), color-mix(in srgb, var(--good) 22%, var(--w1))); }
+.v-sky .cap { box-shadow: 0 0 0 1px rgb(255 255 255 / .16) inset, 0 16px 40px -12px rgb(0 0 0 / .55); }
+.v-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 28px; padding: 0; list-style: none; color: var(--mut); }
+.v-facts li { display: flex; gap: 10px; }
+.v-facts .i { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--fg); }
+
+/* Downloads */
+.v-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 5vw, 56px); }
+.v-platform { display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 28px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.v-platform.v-yours { box-shadow: 0 0 0 1.5px var(--fg); }
+.v-platform h3 { font-family: var(--serif); font-size: 1.75rem !important; font-weight: 700 !important; line-height: 1.25; text-wrap: balance; }
+.v-platform.v-later { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.v-platform.v-later h3 { font-size: 1.25rem !important; }
+.v-platform p { color: var(--mut); }
+.v-platform .v-get { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.v-platform .v-button { height: 42px; padding: 0 18px; font-size: .9375rem; }
+.v-platform .v-version { margin-top: 12px; color: var(--mut); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.v-platform .v-version a { text-underline-offset: 3px; }
+.v-needs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 32px; max-width: 54em; margin-top: 40px; }
+.v-needs dt { font-weight: 600; }
+.v-needs dd { margin: 0; color: var(--mut); }
+
+/* Releases */
+.v-releases { display: grid; gap: 0; margin-top: 32px; max-width: 54em; }
+.v-release { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 6px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+.v-release-head { display: grid; gap: 2px; align-content: start; }
+.v-release-version { font-family: var(--serif); font-weight: 700; font-size: 1.375rem; font-variant-numeric: lining-nums; }
+.v-release-date { color: var(--mut); font-size: .875rem; }
+.v-badge { justify-self: start; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); font-size: .75rem; font-weight: 600; }
+.v-release-notes { display: grid; gap: 10px; }
+.v-release-notes ul { padding-inline-start: 1.2em; display: grid; gap: 4px; }
+.v-release-notes code { font: .9em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--fill); }
+.v-soon { color: var(--mut); padding: 24px 0; border-top: 1px solid var(--line); }
+.v-more { justify-self: start; margin-top: 8px; }
+
+.v-foot { margin-top: var(--gap); padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--mut); font-size: .875rem; }
+.v-foot-in { display: flex; align-items: center; gap: 14px; }
+.v-foot a { color: var(--fg); text-underline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .v-typing { grid-template-columns: minmax(0, 1fr); }
+  .v-platforms { grid-template-columns: minmax(0, 1fr); }
+  .v-platform { grid-template-rows: auto; }
+}
+@media (max-width: 720px) {
+  .v-sections { display: none; }
+  .v-controls { margin-inline-start: auto; }
+  .v-under { grid-template-columns: 1fr auto; }
+  .v-scenes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .v-window { display: none; }
+  .v-paper, .v-picks { display: flex; }
+  .v-paper { display: block; }
+  .v-picks { gap: 4px; padding: 4px; border-radius: 22px; background: var(--fill); margin-bottom: 14px; overflow-x: auto; }
+  .v-picks button { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; color: var(--mut); font-size: .875rem; white-space: nowrap; }
+  .v-picks button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+  .v-ways, .v-facts { grid-template-columns: minmax(0, 1fr); }
+  /* The capsule keeps its own proportions, a little smaller, so its longest sentence fits a phone. */
+  .v-sky .cap, .v-close .cap { zoom: .82; }
+  .v-foot-in { align-items: flex-start; }
+  .v-typew { padding: 28px 14px 14px; }
+  .v-needs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .v-needs dd + dt { margin-top: 14px; }
+  .v-release { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .v-button, .v-scenes button[aria-selected="true"] { border: 1px solid ButtonText; }
+}

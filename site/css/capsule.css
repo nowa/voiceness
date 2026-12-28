@@ -1,0 +1,44 @@
+/* The capsule stays dark in both themes so it is recognizable over any window. */
+.cap, .cap-card, .bub { --ct: #f8fafc; --cm: #b9b5bb; background: #141214; color: var(--ct); }
+.cap { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 8px 0 16px; border-radius: 23px; font-size: 13.5px; line-height: 1; white-space: nowrap; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .16) inset, 0 10px 28px -8px rgb(0 0 0 / .55); }
+.cap > * { position: relative; }
+.cap .i { width: 15px; height: 15px; stroke-width: 2; }
+.cap.done { width: 46px; padding: 0; justify-content: center; } .cap.done .i { width: 18px; height: 18px; }
+.cap-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rec-fill); flex: none; }
+.cap-shield { color: var(--good-on-dark); display: grid; } .cap-shield .i { width: 17px; height: 17px; }
+.cap-t { font-weight: 600; } .cap-t.link { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 6px; margin: 0 -6px; border-radius: 8px; } .cap-t.link:hover { background: rgb(255 255 255 / .12); }
+.cap-s, .cap-time { color: var(--cm); font-size: 12.5px; } .cap-time { font-variant-numeric: tabular-nums; }
+.cap-b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .16); }
+.cap-b:hover { background: rgb(255 255 255 / .26); } .cap-b.ok { background: #f8fafc; color: #141214; } .cap-b.ok .i { stroke-width: 2.6; }
+.cap-b + .cap-b { margin-inline-start: -4px; }
+.cap-cta { height: 30px; padding: 0 12px; border-radius: 15px; background: rgb(255 255 255 / .16); font-weight: 600; font-size: 12.5px; } .cap-cta:hover { background: rgb(255 255 255 / .26); }
+.cap-cta.strong { background: #f8fafc; color: #141214; } .cap-cta + .cap-cta { margin-inline-start: -4px; }
+.cap-ok, .cap-warn { display: grid; } .cap-warn { color: var(--warning-on-dark); } .cap-ok { color: var(--good-on-dark); } .cap.learn .cap-ok { color: var(--brand-on-dark); }
+.cap-fill { position: absolute !important; inset: 0; background: rgb(255 255 255 / .14); transform-origin: 0 0; transform: scaleX(.62); }
+#dev:not(.calm) .cap:not(.still) .cap-fill, #dev:not(.calm) .bub .cap-fill { animation: fill 1.5s cubic-bezier(.3, .6, .4, 1) both; }
+@keyframes fill { from { transform: scaleX(.05); } to { transform: scaleX(.94); } }
+
+.vp { --h: 26px; --w: 2.4px; display: inline-flex; align-items: center; gap: 2.6px; height: var(--h); color: currentColor; }
+.vp i { width: var(--w); border-radius: 9px; background: currentColor; height: max(var(--w), calc(var(--b) * var(--h))); opacity: calc(.4 + var(--b) * .6); }
+#dev:not(.calm) .rec:not(.still) > .vp i, #dev:not(.calm) .kwave .vp i, #dev:not(.calm) .island .vp i, #dev:not(.calm) .bub .vp i, #dev:not(.calm) .su-mic .vp i, #dev:not(.calm) .la .vp i { animation: lv 900ms ease-in-out calc(var(--n) * -170ms) infinite alternate; }
+@keyframes lv { from { transform: scaleY(.38); } 55% { transform: scaleY(1); } to { transform: scaleY(.62); } }
+#dev:not(.calm) .vp.scan i { animation: scan 1.2s linear calc(var(--n) * 90ms) infinite; }
+@keyframes scan { 0%, 70%, 100% { opacity: .3; } 25% { opacity: 1; } }
+.vp.big { --h: 40px; --w: 3.6px; gap: 4px; } .vp.huge { --h: 64px; --w: 6px; gap: 6px; } .vp.mid { --h: 22px; } .vp.meter { --h: 16px; --w: 4px; gap: 3px; }
+.vp.meter i { height: 12px; border-radius: 2px; opacity: 1; background: var(--brand-fill); } .vp.meter i:nth-child(n + 8) { background: var(--off); }
+.vp.line { flex: 1; justify-content: space-between; --h: 20px; }
+
+.capzone { position: absolute; left: 0; right: 0; display: grid; justify-items: center; gap: 10px; z-index: 5; pointer-events: none; }
+.capzone > * { pointer-events: auto; }
+#dev:not(.calm) .capzone .cap:not(.done) { animation: capin var(--in) var(--ease); }
+@keyframes capin { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.cap-card { width: 440px; border-radius: 16px; padding: 14px 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / .16) inset, 0 16px 40px -12px rgb(0 0 0 / .6); text-align: start; white-space: normal; }
+.cap-card h4 { font-size: 12px; font-weight: 500; color: var(--cm); } .cap-card p { margin: 2px 0 10px; font-size: 14px; line-height: 1.55; } .cap-card p:last-child { margin-bottom: 0; }
+.cap-card del { color: #a39ea6; } .cap-card ins { text-decoration: none; background: color-mix(in srgb, var(--good-on-dark) 24%, transparent); border-radius: 3px; padding: 0 2px; } .cap-card .num { box-shadow: inset 0 -2px 0 var(--warning-on-dark); }
+.cap-card.menu { width: 200px; padding: 6px; } .cap-card.menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; } .cap-card.menu button:hover { background: rgb(255 255 255 / .12); }
+
+/* GNOME cannot place a floating layer, so the same content becomes a notification under the top bar. */
+.capzone.linux { top: 44px; }
+.capzone.linux.gnome .cap { border-radius: 14px; height: 52px; background: #36363a; } .capzone.linux { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; }
+.capzone.macos { bottom: 92px; } .capzone.windows { bottom: 64px; }
+.capzone.windows .cap-card { border-radius: 8px; } .capzone.windows .cap-card.menu button { border-radius: 4px; }

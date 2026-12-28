@@ -1,0 +1,52 @@
+/* Neutral colors and measures for everything inside the device. The colors with a meaning are in tones.css. */
+/* The line icons and the spacer of every bar: the device's own, so any page that draws it has them. */
+.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: var(--sw, 1.8); stroke-linecap: round; stroke-linejoin: round; }
+.sp { flex: 1; }
+#dev {
+  --bg: #f8f7f4; --fg: #191716; --card: #fff; --side: #f1efe9; --mut: #635d57; --line: #e3dfd6; --fill: #efede8; --hover: #e8e5de; --field: #fff;
+  --pri: #191716; --prifg: #faf9f7; --ac: var(--pri); --acfg: var(--prifg); --off: #cfc9be; --knob: #fff;
+  --rec-fill: #ef4444; --num: #f6e3bd;
+  --font: system-ui, sans-serif; --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --sw: 1.7; --r-ctl: 8px; --r-card: 12px; --r-win: 14px; --fs: 14px; --in: 250ms; --out: 167ms; --ease: cubic-bezier(.2, .9, .3, 1);
+  position: relative; color: var(--fg); font: var(--fs)/1.5 var(--font); -webkit-font-smoothing: antialiased;
+}
+#dev[data-theme="dark"] {
+  --bg: #1b181a; --fg: #efecee; --card: #262226; --side: #201c1f; --mut: #aaa2a9; --line: #393338; --fill: #302b2f; --hover: #363035; --field: #201c1f;
+  --pri: #efecee; --prifg: #191618; --off: #5a5259; --knob: #efecee;
+  --rec-fill: #ef4444; --num: #57431c;
+}
+#dev[data-theme="dark"] .sw[aria-checked="true"] i, #dev[data-theme="dark"] .fake-sw.on::after { background: var(--acfg); }
+
+/* wallpaper */
+.desk { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; isolation: isolate; }
+.wall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+#dev { --w0: #e9d8c4; --w1: #dcb99a; --w2: #c08d76; --w3: #8d6260; }
+#dev[data-theme="dark"] { --w0: #2b2430; --w1: #3b2c39; --w2: #4a3239; --w3: #221a22; }
+#dev[data-os="windows"] { --w0: #cfe0f2; --w1: #9dc0e6; --w2: #6a9ad3; --w3: #3f73b8; }
+#dev[data-os="windows"][data-theme="dark"] { --w0: #0e1a2b; --w1: #14294a; --w2: #1c3a68; --w3: #0b1626; }
+#dev[data-os="linux"] { --w0: #d8ddd6; --w1: #a9bcb2; --w2: #75958d; --w3: #46686a; }
+#dev[data-os="linux"][data-theme="dark"] { --w0: #171d20; --w1: #1f2c2e; --w2: #27403f; --w3: #11181a; }
+.w0 { fill: var(--w0); } .w1 { fill: var(--w1); } .w2 { fill: var(--w2); } .w3 { fill: var(--w3); }
+
+/* window frame shared by all desktops */
+.win { display: flex; background: var(--bg); color: var(--fg); border-radius: var(--r-win); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 24px 60px -16px rgb(0 0 0 / .45); }
+.win .main { flex: 1; display: flex; flex-direction: column; }
+.win .body { flex: 1; overflow: auto; scrollbar-width: thin; }
+.win .bar { display: flex; align-items: center; gap: 10px; flex: none; }
+.win h2 { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hostw { position: absolute; }
+.desk.plain { display: grid; place-items: center; }
+.appicon { display: inline-grid; place-items: center; width: var(--s); height: var(--s); flex: none; background: #1a1816; color: #faf9f7; border-radius: calc(var(--s) * .235); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.appicon .mark { width: 74%; height: 74%; }
+.appicon.win { border-radius: calc(var(--s) * .16); }
+.appicon.round { border-radius: 50%; }
+.appicon.round .mark { width: 58%; }
+.appicon.gnome { border-radius: calc(var(--s) * .2); box-shadow: inset 0 calc(var(--s) * -.05) 0 #000, inset 0 0 0 1px rgb(255 255 255 / .1); }
+.appicon.flat { background: none; box-shadow: none; }
+.mark { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.glyph { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.glyph .mark { width: 21px; height: 21px; } .glyph .mark path { stroke-width: 6; }
+.glyph.rec { background: currentColor; border-radius: 6px; } .glyph.rec .mark { color: var(--inv, #fff); width: 18px; height: 18px; }
+.glyph.local .mark { display: none; } .glyph.local .i { width: 18px; height: 18px; stroke-width: 2.2; }
+.glyph.local::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.glyph.warn b { position: absolute; right: -2px; top: -1px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--card); }

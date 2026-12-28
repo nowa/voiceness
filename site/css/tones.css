@@ -1,0 +1,7 @@
+/* Written by scripts/generate-colors.py from design/colors.json. */
+#dev { --brand: #4353d6; --brand-fill: #4e61ed; --brand-tint: #e6ecff; --good: #14713a; --good-fill: #1b7f45; --good-tint: #e2f3e7; --warning: #8f4a06; --warning-fill: #9c5a00; --warning-tint: #fbeed9; --danger: #bd2626; --danger-fill: #c93030; --danger-tint: #fbe7e5; --brand-on-dark: #a3b7fe; --good-on-dark: #6be09a; --warning-on-dark: #fbc74a; --danger-on-dark: #ff8a82; }
+#dev[data-theme="dark"] { --brand: #a3b7fe; --brand-fill: #4e61ed; --brand-tint: #262e4f; --good: #6be09a; --good-fill: #1b7f45; --good-tint: #1f3427; --warning: #fbc74a; --warning-fill: #9c5a00; --warning-tint: #3a2e18; --danger: #ff8a82; --danger-fill: #c93030; --danger-tint: #46211f; }
+.t-brand { --t: var(--brand); --tf: var(--brand-fill); --tt: var(--brand-tint); }
+.t-good { --t: var(--good); --tf: var(--good-fill); --tt: var(--good-tint); }
+.t-warning { --t: var(--warning); --tf: var(--warning-fill); --tt: var(--warning-tint); }
+.t-danger { --t: var(--danger); --tf: var(--danger-fill); --tt: var(--danger-tint); }
